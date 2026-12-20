@@ -1,2 +1,2 @@
 # MatJar
-Modern e-commerce frontend built with Angular.
+Modern e-commerce frontend built with Angular. 
