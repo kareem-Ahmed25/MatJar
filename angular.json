@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "ng-MatJar": {
+    "MatJar": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -85,10 +85,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "ng-MatJar:build:production"
+              "buildTarget": "MatJar:build:production"
             },
             "development": {
-              "buildTarget": "ng-MatJar:build:development"
+              "buildTarget": "MatJar:build:development"
             }
           },
           "defaultConfiguration": "development"
