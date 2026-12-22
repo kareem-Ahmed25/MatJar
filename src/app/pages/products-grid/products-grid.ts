@@ -7,6 +7,8 @@ import { MatNavList, MatListItem, MatListItemTitle } from '@angular/material/lis
 import { RouterLink } from '@angular/router';
 import { TitleCasePipe } from '@angular/common';
 import { EcommerceState, EcommerceStore } from '../../ecommerce-store';
+import { MatIcon } from '@angular/material/icon';
+import { ToggleWishlistButton } from '../../components/toggle-wishlist-button/toggle-wishlist-button';
 @Component({
   imports: [
     MatNavList,
@@ -17,8 +19,10 @@ import { EcommerceState, EcommerceStore } from '../../ecommerce-store';
     MatListItem,
     MatListItemTitle,
     RouterLink,
-    TitleCasePipe
-  ],
+    TitleCasePipe,
+    MatIcon,
+    ToggleWishlistButton
+],
   selector: 'app-products-grid',
   styles: ``,
   template: `
@@ -29,9 +33,17 @@ import { EcommerceState, EcommerceStore } from '../../ecommerce-store';
 
           <mat-nav-list>
             @for (cat of categories(); track cat) {
-              <mat-list-item [activated]="cat === category()" class="my-2" [routerLink]="['/products',cat]">
-                <span matListItemTitle class="font-medium" [class]="cat === category() ? '!text-white' : null">
-                  {{ cat | titlecase}}
+              <mat-list-item
+                [activated]="cat === category()"
+                class="my-2"
+                [routerLink]="['/products', cat]"
+              >
+                <span
+                  matListItemTitle
+                  class="font-medium"
+                  [class]="cat === category() ? '!text-white' : null"
+                >
+                  {{ cat | titlecase }}
                 </span>
               </mat-list-item>
             }
@@ -43,12 +55,14 @@ import { EcommerceState, EcommerceStore } from '../../ecommerce-store';
         <h1 class="text-2xl font-bold text-gray-900 mb-1 ">
           {{ category() | titlecase }}
         </h1>
-            <p class="text-base text-gray-600 mb-6">
-              {{ store.filteredProducts().length  }}  products found
-            </p>
+        <p class="text-base text-gray-600 mb-6">
+          {{ store.filteredProducts().length }} products found
+        </p>
         <div class="responsive-grid">
           @for (product of store.filteredProducts(); track product.id) {
-            <app-product-card [product]="product" />
+            <app-product-card [product]="product">
+            <app-toggle-wishlist-button class="!absolute z-10 top-3 right-3  " [product]="product" />
+            </app-product-card>
           }
         </div>
       </mat-sidenav-content>
@@ -62,10 +76,9 @@ export default class ProductsGrid {
 
   store = inject(EcommerceStore);
 
-  categories = signal<string[]>(['all',  'fashion','electronics', 'home', 'sports', 'books']);
+  categories = signal<string[]>(['all', 'fashion', 'electronics', 'home', 'sports', 'books']);
 
-  constructor(){
+  constructor() {
     this.store.setCategory(this.category);
   }
-
 }
