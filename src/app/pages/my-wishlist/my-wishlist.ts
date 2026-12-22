@@ -4,9 +4,10 @@ import { EcommerceStore } from '../../ecommerce-store';
 import { ProductCard } from '../../components/product-card/product-card';
 import { MatIcon } from '@angular/material/icon';
 import { MatButton, MatIconButton } from '@angular/material/button';
+import { EmptyWishlist } from './empty-wishlist/empty-wishlist';
 
 @Component({
-  imports: [BackButton, ProductCard, MatIcon, MatIconButton,MatButton],
+  imports: [BackButton, ProductCard, MatIcon, MatIconButton, MatButton, EmptyWishlist],
   selector: 'app-my-wishlist',
   styles: ``,
   template: `
@@ -32,16 +33,16 @@ import { MatButton, MatIconButton } from '@angular/material/button';
         </div>
 
         <div class="mt-8 flex justify-center ">
-<div class="mt-8 flex justify-center">
-  <button
-    matButton="outlined"
-    class="danger"
-    (click)="store.clearWishlist()">
-    Clear Wishlist
-  </button>
-</div>
+          <div class="mt-8 flex justify-center">
+            <button matButton="outlined" class="danger" (click)="store.clearWishlist()">
+              Clear Wishlist
+            </button>
+          </div>
         </div>
-      } @else {}
+      } @else {
+         <app-empty-wishlist />
+
+      }
     </div>
   `,
 })
