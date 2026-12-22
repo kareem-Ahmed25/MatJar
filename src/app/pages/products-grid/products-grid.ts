@@ -20,7 +20,6 @@ import { ToggleWishlistButton } from '../../components/toggle-wishlist-button/to
     MatListItemTitle,
     RouterLink,
     TitleCasePipe,
-    MatIcon,
     ToggleWishlistButton
 ],
   selector: 'app-products-grid',

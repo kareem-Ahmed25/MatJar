@@ -426,6 +426,8 @@ export const EcommerceStore = signalStore(
         });
         toaster.success('Product Removed from the Wishlist');
     },
-
+      clearWishlist:()=>{
+        patchState(store,{wishlistItems:[]});
+      }
   }))
 );
