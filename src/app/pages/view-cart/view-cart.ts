@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
 import { BackButton } from '../../components/back-button/back-button';
 import { ListCartItems } from './list-cart-items/list-cart-items';
+import { TeaseWishlist } from './tease-wishlist/tease-wishlist';
 
 @Component({
-  imports: [BackButton, ListCartItems],
+  imports: [BackButton, ListCartItems, TeaseWishlist],
   selector: 'app-view-cart',
   styles: ``,
   template: `
@@ -11,9 +12,12 @@ import { ListCartItems } from './list-cart-items/list-cart-items';
       <app-back-button class="mb-6 " navigateTo="/products/all">Contiune Shopping</app-back-button>
       <h1 class="text-3xl font-extrabold mb-4">Shopping Cart</h1>
 
+      <app-tease-wishlist class="mb-6 block" />
+
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div class="lg:col-span-2">
-                 <app-list-cart-items />
+          <app-list-cart-items />
+        </div>
       </div>
     </div>
   `,

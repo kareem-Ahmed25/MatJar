@@ -451,7 +451,15 @@ addToCart:(product:Product,quantity=1)=>{
 
     patchState(store,{cartItems:updateCartItems});
     toaster.success(exisitingItemIndex !== -1 ? 'Product Added Again' : 'Product Added To The Cart');
-}
+},
+
+    setItemQuantity(params:{productId:string,quantity:number}){
+      const index=store.cartItems().findIndex(c=>c.product.id===params.productId);
+      const updated =produce(store.cartItems(),(draft)=>{
+        draft[index].quantity=params.quantity
+      });
+        patchState(store,{cartItems:updated});
+    }
 
   }))
 );
