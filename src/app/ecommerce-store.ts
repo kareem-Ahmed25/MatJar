@@ -482,7 +482,9 @@ addToCart:(product:Product,quantity=1)=>{
       })
       patchState(store,{cartItems:updatedCartItems,wishlistItems:updatedWishlistItems});
     },
-    
 
+    removeFromCart:(product:Product)=>{
+      patchState(store,{cartItems:store.cartItems().filter((c)=>c.product.id !== product.id),});
+    }
   }))
 );
