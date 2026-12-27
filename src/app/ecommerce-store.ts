@@ -21,7 +21,7 @@ export type EcommerceState = {
   products: Product[];
   category: string;
   wishlistItems: Product[];
-  cartItems:CartItem[];
+  cartItems: CartItem[];
   user: User | undefined;
 };
 
@@ -403,140 +403,146 @@ export const EcommerceStore = signalStore(
     ],
     category: 'all',
     wishlistItems: [],
-    cartItems:[],
-    user:undefined,
+    cartItems: [],
+    user: undefined,
   } as EcommerceState),
-  withComputed(({ category, products ,wishlistItems,cartItems }) => ({
+  withComputed(({ category, products, wishlistItems, cartItems }) => ({
     filteredProducts: computed(() => {
       if (category() === 'all') return products();
 
       return products().filter((p) => p.category === category().toLocaleLowerCase());
     }),
-    wishlistCount:computed(()=>wishlistItems().length),
-    cartCount:computed(()=> cartItems().reduce((acc,item)=>acc+item.quantity,0)),
+    wishlistCount: computed(() => wishlistItems().length),
+    cartCount: computed(() => cartItems().reduce((acc, item) => acc + item.quantity, 0)),
   })),
 
-  withMethods((store ,router=inject(Router), toaster=inject(Toaster),matDialog=inject(MatDialog)) => ({
-    setCategory: signalMethod<string>((category: string) => {
-      patchState(store, { category });
-    }),
-    addToWishlist: (product: Product) => {
-      const updatedWishlistItems = produce(store.wishlistItems(), (draft) => {
-        if (!draft.find((p) => p.id === product.id)) {
-          draft.push(product);
-        }
-      });
+  withMethods(
+    (store, router = inject(Router), toaster = inject(Toaster), matDialog = inject(MatDialog)) => ({
+      setCategory: signalMethod<string>((category: string) => {
+        patchState(store, { category });
+      }),
+      addToWishlist: (product: Product) => {
+        const updatedWishlistItems = produce(store.wishlistItems(), (draft) => {
+          if (!draft.find((p) => p.id === product.id)) {
+            draft.push(product);
+          }
+        });
 
-      patchState(store, { wishlistItems: updatedWishlistItems });
-      toaster.success('Product added to Wishlist');
-    
-    },
+        patchState(store, { wishlistItems: updatedWishlistItems });
+        toaster.success('Product added to Wishlist');
+      },
 
-    removeFromWishlist:(product:Product)=>{
-        patchState(store,{
-            wishlistItems:store.wishlistItems().filter(p=>p.id !==product.id),
+      removeFromWishlist: (product: Product) => {
+        patchState(store, {
+          wishlistItems: store.wishlistItems().filter((p) => p.id !== product.id),
         });
         toaster.success('Product Removed from the Wishlist');
-    },
-
-      clearWishlist:()=>{
-        patchState(store,{wishlistItems:[]});
       },
-addToCart:(product:Product,quantity=1)=>{
-  const exisitingItemIndex=store.cartItems().findIndex( i => i.product.id === product.id);
-  
-  const updateCartItems =produce(store.cartItems(),(draft)=>{
-    if(exisitingItemIndex!== -1)
-    {
-      draft[exisitingItemIndex].quantity +=quantity;
-      return;
-    }
-    draft.push({
-      product,quantity
-    })
-  });
 
-    patchState(store,{cartItems:updateCartItems});
-    toaster.success(exisitingItemIndex !== -1 ? 'Product Added Again' : 'Product Added To The Cart');
-},
+      clearWishlist: () => {
+        patchState(store, { wishlistItems: [] });
+      },
+      addToCart: (product: Product, quantity = 1) => {
+        const exisitingItemIndex = store.cartItems().findIndex((i) => i.product.id === product.id);
 
-    setItemQuantity(params:{productId:string,quantity:number}){
-      const index=store.cartItems().findIndex(c=>c.product.id===params.productId);
-      const updated =produce(store.cartItems(),(draft)=>{
-        draft[index].quantity=params.quantity
-      });
-        patchState(store,{cartItems:updated});
-    },
-
-    addAllWishlistToCart:()=>
-    {
-      const updatedCartItems=produce(store.cartItems(),(draft)=>{
-        store.wishlistItems().forEach(p=>{
-          if(!draft.find(c=>c.product.id===p.id)){
-            draft.push({product:p,quantity:1});
+        const updateCartItems = produce(store.cartItems(), (draft) => {
+          if (exisitingItemIndex !== -1) {
+            draft[exisitingItemIndex].quantity += quantity;
+            return;
           }
-        })
-      })
-      patchState(store,{cartItems:updatedCartItems,wishlistItems:[]});
-    },
+          draft.push({
+            product,
+            quantity,
+          });
+        });
 
-    moveToWishlist:(product:Product)=>{
-      const updatedCartItems=store.cartItems().filter((p=>p.product.id!==product.id));
-      const updatedWishlistItems=produce(store.wishlistItems(),(draft)=>{
-        if(!draft.find(p=>p.id===product.id)){
-          draft.push(product)
+        patchState(store, { cartItems: updateCartItems });
+        toaster.success(
+          exisitingItemIndex !== -1 ? 'Product Added Again' : 'Product Added To The Cart',
+        );
+      },
+
+      setItemQuantity(params: { productId: string; quantity: number }) {
+        const index = store.cartItems().findIndex((c) => c.product.id === params.productId);
+        const updated = produce(store.cartItems(), (draft) => {
+          draft[index].quantity = params.quantity;
+        });
+        patchState(store, { cartItems: updated });
+      },
+
+      addAllWishlistToCart: () => {
+        const updatedCartItems = produce(store.cartItems(), (draft) => {
+          store.wishlistItems().forEach((p) => {
+            if (!draft.find((c) => c.product.id === p.id)) {
+              draft.push({ product: p, quantity: 1 });
+            }
+          });
+        });
+        patchState(store, { cartItems: updatedCartItems, wishlistItems: [] });
+      },
+
+      moveToWishlist: (product: Product) => {
+        const updatedCartItems = store.cartItems().filter((p) => p.product.id !== product.id);
+        const updatedWishlistItems = produce(store.wishlistItems(), (draft) => {
+          if (!draft.find((p) => p.id === product.id)) {
+            draft.push(product);
+          }
+        });
+        patchState(store, { cartItems: updatedCartItems, wishlistItems: updatedWishlistItems });
+      },
+
+      removeFromCart: (product: Product) => {
+        patchState(store, {
+          cartItems: store.cartItems().filter((c) => c.product.id !== product.id),
+        });
+      },
+      proceedToCheckout: () => {
+        if (!store.user()) {
+          matDialog.open(SignInDialog, {
+            disableClose: true,
+            data: {
+              checkout: true,
+            },
+          });
+          return;
         }
-      })
-      patchState(store,{cartItems:updatedCartItems,wishlistItems:updatedWishlistItems});
-    },
-
-    removeFromCart:(product:Product)=>{
-      patchState(store,{cartItems:store.cartItems().filter((c)=>c.product.id !== product.id),});
-    },
-proceedToCheckout:()=>{
-matDialog.open(SignInDialog,{
-  disableClose:true,
-  data:{
-    checkout:true
-  }
-});
-},
-
-    signIn:({email,password,checkout,dialogId}:SignInParams)=>{
-      patchState(store,{
-        user:{
-          id:'1',
-          email,
-          name:'Kareem Ahmed',
-          imageUrl:'https://randomuser.me/api/portraits/men/a.jpg'
-        }
-      })
-      matDialog.getDialogById(dialogId)?.close();
-      if(checkout){
         router.navigate(['/checkout']);
-    }
-    
-    },
+        toaster.success('Processing to checkout');
+      },
 
-    signUp:({email,password,name,checkout,dialogId}:SignUpParams)=>{
-      patchState(store,{
-        user:{
-          id:'1',
-          email,
-          name:'Kareem Ahmed',
-          imageUrl:'https://randomuser.me/api/portraits/men/a.jpg'
+      signIn: ({ email, password, checkout, dialogId }: SignInParams) => {
+        patchState(store, {
+          user: {
+            id: '1',
+            email,
+            name: 'Kareem Ahmed',
+            imageUrl: 'https://randomuser.me/api/portraits/men/a.jpg',
+          },
+        });
+        matDialog.getDialogById(dialogId)?.close();
+        if (checkout) {
+          router.navigate(['/checkout']);
         }
-      })
-      matDialog.getDialogById(dialogId)?.close();
-      if(checkout){
-        router.navigate(['/checkout']);
-    }
-    
-    },
+      },
 
-    signOut:()=>{
-      patchState(store,{user:undefined});
-    }
+      signUp: ({ email, password, name, checkout, dialogId }: SignUpParams) => {
+        patchState(store, {
+          user: {
+            id: '1',
+            email,
+            name: 'Kareem Ahmed',
+            imageUrl: 'https://randomuser.me/api/portraits/men/a.jpg',
+          },
+        });
+        matDialog.getDialogById(dialogId)?.close();
+        if (checkout) {
+          router.navigate(['/checkout']);
+        }
+      },
 
-  }))
+      signOut: () => {
+        patchState(store, { user: undefined });
+      },
+    }),
+  ),
 );

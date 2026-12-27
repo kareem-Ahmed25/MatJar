@@ -12,17 +12,22 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
-import {
-  MatDialogModule,
-} from '@angular/material/dialog';
+import { MatDialogModule } from '@angular/material/dialog';
 
 @Component({
-  imports: [MatIcon, MatIconButton, MatDialogClose, ReactiveFormsModule, MatFormField, ReactiveFormsModule,
+  imports: [
+    MatIcon,
+    MatIconButton,
+    MatDialogClose,
+    ReactiveFormsModule,
+    MatFormField,
+    ReactiveFormsModule,
     MatFormFieldModule,
     MatInputModule,
     MatIconModule,
     MatButtonModule,
-    MatDialogModule,],
+    MatDialogModule,
+  ],
   selector: 'app-sign-up-dialog',
   styles: ``,
   template: `
@@ -98,16 +103,16 @@ export class SignUpDialog {
       email,
       password,
       dialogId: this.dialogRef.id,
-      checkout: this.data.checkout,
+      checkout: this.data?.checkout,
     } as SignUpParams);
   }
   openSignInDialog() {
-  this.dialogRef.close();
-  this.matDialog.open(SignInDialog, {
-    disableClose: true,
-    data: {
-      checkout: this.data.checkout,
-    },
-  });
-}
+    this.dialogRef.close();
+    this.matDialog.open(SignInDialog, {
+      disableClose: true,
+      data: {
+        checkout: this.data?.checkout,
+      },
+    });
+  }
 }

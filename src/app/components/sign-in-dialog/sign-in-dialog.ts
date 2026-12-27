@@ -62,21 +62,20 @@ import { SignUpDialog } from '../sign-up-dialog/sign-up-dialog';
         <button type="submit" matButton="filled" class="w-full">Sign In</button>
       </form>
       <p class="text-sm text-gray-500 mt-2 text-center">
-    Don't have an account?
-    <a class="text-blue-600 cursor-pointer" (click)="openSignUpDialog()">Sign Up</a>
-</p>
+        Don't have an account?
+        <a class="text-blue-600 cursor-pointer" (click)="openSignUpDialog()">Sign Up</a>
+      </p>
     </div>
   `,
 })
 export class SignInDialog {
   fb = inject(NonNullableFormBuilder);
-  store=inject(EcommerceStore);
+  store = inject(EcommerceStore);
 
-  data=inject<{checkout:boolean}>(MAT_DIALOG_DATA);
-  matDialog=inject(MatDialog);
+  data = inject<{ checkout: boolean }>(MAT_DIALOG_DATA);
+  matDialog = inject(MatDialog);
 
-  dialogRef=inject(MatDialogRef);
-
+  dialogRef = inject(MatDialogRef);
 
   passwordVisible = signal(false);
 
@@ -86,17 +85,24 @@ export class SignInDialog {
   });
   signIn() {
     if (!this.signInForm.valid) {
-        this.signInForm.markAllAsTouched();
+      this.signInForm.markAllAsTouched();
       return;
     }
-    const{email,password}=this.signInForm.value;
-    this.store.signIn({email,password,checkout:this.data.checkout,dialogId:this.dialogRef.id } as SignInParams);
+
+    const { email, password } = this.signInForm.value;
+
+    this.store.signIn({
+      email,
+      password,
+      checkout: this.data?.checkout,
+      dialogId: this.dialogRef.id,
+    } as SignInParams);
   }
-  openSignUpDialog(){
+  openSignUpDialog() {
     this.dialogRef.close();
-    this.matDialog.open(SignUpDialog,{
-      disableClose:true,
-      data:{checkout:this.data.checkout}
-    })
+    this.matDialog.open(SignUpDialog, {
+      disableClose: true,
+      data: { checkout: this.data?.checkout },
+    });
   }
 }

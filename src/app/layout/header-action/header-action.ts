@@ -6,6 +6,9 @@ import { MatBadge } from '@angular/material/badge';
 import { EcommerceStore } from '../../ecommerce-store';
 import {MatMenu, MatMenuItem, MatMenuTrigger} from '@angular/material/menu'
 import { MatDivider } from '@angular/material/divider';
+import { SignInDialog } from '../../components/sign-in-dialog/sign-in-dialog';
+import { MatDialog } from '@angular/material/dialog';
+import { SignUpDialog } from '../../components/sign-up-dialog/sign-up-dialog';
 
 @Component({
   imports: [MatButton, MatIconButton, MatIcon, RouterLink, MatBadge, MatMenu, MatMenuItem, MatMenuTrigger, MatDivider],
@@ -46,8 +49,8 @@ import { MatDivider } from '@angular/material/divider';
           </button>
         </mat-menu>
       }@else {
-        <button matButton>Sign In</button>
-        <button matButton="filled">Sign Up</button>
+        <button matButton (click)="openSignInDialog()">Sign In</button>
+        <button matButton="filled" (click)="openSignUpDialog()">Sign Up</button>
 
       }
     </div>
@@ -55,4 +58,19 @@ import { MatDivider } from '@angular/material/divider';
 })
 export class HeaderAction {
   store = inject(EcommerceStore);
+  matDialog = inject(MatDialog);
+
+openSignInDialog() {
+  this.matDialog.open(SignInDialog, {
+    disableClose: true,
+    
+  });
+}
+openSignUpDialog() {
+  this.matDialog.open(SignUpDialog, {
+    disableClose: true,
+  });
+}
+
+
 }
