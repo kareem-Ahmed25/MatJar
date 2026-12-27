@@ -17,6 +17,7 @@ import { SignInParams, SignUpParams, User } from './models/user';
 import { email } from '@angular/forms/signals';
 import { Router } from '@angular/router';
 import { Order } from './models/Order';
+import { withStorageSync } from '@ngrx-toolkit/core';
 
 export type EcommerceState = {
   products: Product[];
@@ -410,6 +411,7 @@ export const EcommerceStore = signalStore(
     user: undefined,
     loading: false,
   } as EcommerceState),
+  withStorageSync({key:'modern-store',select:({wishlistItems,cartItems,user})=>({wishlistItems,cartItems,user})}),
   withComputed(({ category, products, wishlistItems, cartItems }) => ({
     filteredProducts: computed(() => {
       if (category() === 'all') return products();
@@ -521,6 +523,7 @@ export const EcommerceStore = signalStore(
 
         if (!user) {
           toaster.error('please login before placing order');
+          patchState(store,{loading:false});
           return;
         }
 
