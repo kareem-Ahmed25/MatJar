@@ -517,5 +517,10 @@ matDialog.open(SignInDialog,{
     }
     
     },
+
+    signOut:()=>{
+      patchState(store,{user:undefined});
+    }
+
   }))
 );
