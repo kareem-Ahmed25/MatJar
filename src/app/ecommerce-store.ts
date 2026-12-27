@@ -1,4 +1,4 @@
-import { computed, inject } from '@angular/core';
+import { computed, inject, ɵclearResolutionOfComponentResourcesQueue } from '@angular/core';
 import { Product } from './models/product';
 import {
   patchState,
@@ -16,6 +16,7 @@ import { SignInDialog } from './components/sign-in-dialog/sign-in-dialog';
 import { SignInParams, SignUpParams, User } from './models/user';
 import { email } from '@angular/forms/signals';
 import { Router } from '@angular/router';
+import { Order } from './models/Order';
 
 export type EcommerceState = {
   products: Product[];
@@ -23,6 +24,8 @@ export type EcommerceState = {
   wishlistItems: Product[];
   cartItems: CartItem[];
   user: User | undefined;
+
+  loading: boolean;
 };
 
 export const EcommerceStore = signalStore(
@@ -405,6 +408,7 @@ export const EcommerceStore = signalStore(
     wishlistItems: [],
     cartItems: [],
     user: undefined,
+    loading: false,
   } as EcommerceState),
   withComputed(({ category, products, wishlistItems, cartItems }) => ({
     filteredProducts: computed(() => {
@@ -508,6 +512,31 @@ export const EcommerceStore = signalStore(
         }
         router.navigate(['/checkout']);
         toaster.success('Processing to checkout');
+      },
+
+      placeOrder:async () => {
+        patchState(store, { loading: true });
+
+        const user = store.user();
+
+        if (!user) {
+          toaster.error('please login before placing order');
+          return;
+        }
+
+        const order: Order = {
+          id: crypto.randomUUID(),
+          userId: user.id,
+          total: Math.round(store
+            .cartItems()
+            .reduce((acc, item) => acc + item.quantity * item.product.price, 0)),
+          items: store.cartItems(),
+          paymentStatus: 'success',
+        };
+
+        await new Promise((resolve) => setTimeout(resolve,1000));
+        patchState(store,{loading:false,cartItems:[]});
+        router.navigate(['order-success']);
       },
 
       signIn: ({ email, password, checkout, dialogId }: SignInParams) => {

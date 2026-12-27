@@ -4,14 +4,24 @@ import { MatIcon } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 import { MatBadge } from '@angular/material/badge';
 import { EcommerceStore } from '../../ecommerce-store';
-import {MatMenu, MatMenuItem, MatMenuTrigger} from '@angular/material/menu'
+import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
 import { MatDivider } from '@angular/material/divider';
 import { SignInDialog } from '../../components/sign-in-dialog/sign-in-dialog';
 import { MatDialog } from '@angular/material/dialog';
 import { SignUpDialog } from '../../components/sign-up-dialog/sign-up-dialog';
 
 @Component({
-  imports: [MatButton, MatIconButton, MatIcon, RouterLink, MatBadge, MatMenu, MatMenuItem, MatMenuTrigger, MatDivider],
+  imports: [
+    MatButton,
+    MatIconButton,
+    MatIcon,
+    RouterLink,
+    MatBadge,
+    MatMenu,
+    MatMenuItem,
+    MatMenuTrigger,
+    MatDivider,
+  ],
   selector: 'app-header-action',
   styles: ``,
   template: `
@@ -34,7 +44,7 @@ import { SignUpDialog } from '../../components/sign-up-dialog/sign-up-dialog';
       </button>
       @if (store.user(); as user) {
         <button matIconButton [matMenuTriggerFor]="userMenu">
-          <img [src]="user.imageUrl" [alt]="user.name" class="w-8 h-8 rounded-full" />
+          <img src="user.png" [alt]="user.name" class="w-8 h-8 rounded-full" />
         </button>
 
         <mat-menu #userMenu="matMenu" xPosition="before">
@@ -48,10 +58,9 @@ import { SignUpDialog } from '../../components/sign-up-dialog/sign-up-dialog';
             Sign Out
           </button>
         </mat-menu>
-      }@else {
+      } @else {
         <button matButton (click)="openSignInDialog()">Sign In</button>
         <button matButton="filled" (click)="openSignUpDialog()">Sign Up</button>
-
       }
     </div>
   `,
@@ -60,17 +69,14 @@ export class HeaderAction {
   store = inject(EcommerceStore);
   matDialog = inject(MatDialog);
 
-openSignInDialog() {
-  this.matDialog.open(SignInDialog, {
-    disableClose: true,
-    
-  });
-}
-openSignUpDialog() {
-  this.matDialog.open(SignUpDialog, {
-    disableClose: true,
-  });
-}
-
-
+  openSignInDialog() {
+    this.matDialog.open(SignInDialog, {
+      disableClose: true,
+    });
+  }
+  openSignUpDialog() {
+    this.matDialog.open(SignUpDialog, {
+      disableClose: true,
+    });
+  }
 }
