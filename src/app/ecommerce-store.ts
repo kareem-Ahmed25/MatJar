@@ -15,6 +15,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { SignInDialog } from './components/sign-in-dialog/sign-in-dialog';
 import { SignInParams, User } from './models/user';
 import { email } from '@angular/forms/signals';
+import { Router } from '@angular/router';
 
 export type EcommerceState = {
   products: Product[];
@@ -415,7 +416,7 @@ export const EcommerceStore = signalStore(
     cartCount:computed(()=> cartItems().reduce((acc,item)=>acc+item.quantity,0)),
   })),
 
-  withMethods((store , toaster=inject(Toaster),dialog=inject(MatDialog)) => ({
+  withMethods((store ,router=inject(Router), toaster=inject(Toaster),matDialog=inject(MatDialog)) => ({
     setCategory: signalMethod<string>((category: string) => {
       patchState(store, { category });
     }),
@@ -493,12 +494,15 @@ addToCart:(product:Product,quantity=1)=>{
       patchState(store,{cartItems:store.cartItems().filter((c)=>c.product.id !== product.id),});
     },
 proceedToCheckout:()=>{
-dialog.open(SignInDialog,{
-  disableClose:true
+matDialog.open(SignInDialog,{
+  disableClose:true,
+  data:{
+    checkout:true
+  }
 });
 },
 
-    signIn:({email,password}:SignInParams)=>{
+    signIn:({email,password,checkout,dialogId}:SignInParams)=>{
       patchState(store,{
         user:{
           id:'1',
@@ -507,8 +511,11 @@ dialog.open(SignInDialog,{
           imageUrl:'https://randomuser.me/api/portraits/men/a.jpg'
         }
       })
+      matDialog.getDialogById(dialogId)?.close();
+      if(checkout){
+        router.navigate(['/checkout']);
     }
     
-
+    },
   }))
 );
