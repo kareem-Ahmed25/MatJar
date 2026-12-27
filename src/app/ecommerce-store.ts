@@ -13,7 +13,7 @@ import { Toaster } from './services/toaster';
 import { CartItem } from './models/cart';
 import { MatDialog } from '@angular/material/dialog';
 import { SignInDialog } from './components/sign-in-dialog/sign-in-dialog';
-import { SignInParams, User } from './models/user';
+import { SignInParams, SignUpParams, User } from './models/user';
 import { email } from '@angular/forms/signals';
 import { Router } from '@angular/router';
 
@@ -503,6 +503,22 @@ matDialog.open(SignInDialog,{
 },
 
     signIn:({email,password,checkout,dialogId}:SignInParams)=>{
+      patchState(store,{
+        user:{
+          id:'1',
+          email,
+          name:'Kareem Ahmed',
+          imageUrl:'https://randomuser.me/api/portraits/men/a.jpg'
+        }
+      })
+      matDialog.getDialogById(dialogId)?.close();
+      if(checkout){
+        router.navigate(['/checkout']);
+    }
+    
+    },
+
+    signUp:({email,password,name,checkout,dialogId}:SignUpParams)=>{
       patchState(store,{
         user:{
           id:'1',
