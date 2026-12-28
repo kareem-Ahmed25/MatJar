@@ -4,9 +4,10 @@ import { MatAnchor, MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { EcommerceStore } from '../../ecommerce-store';
 import { RouterLink } from '@angular/router';
+import { StarRating } from '../star-rating/star-rating';
 
 @Component({
-  imports: [MatAnchor, MatIcon, RouterLink],
+  imports: [MatAnchor, MatIcon, RouterLink, StarRating],
   selector: 'app-product-card',
   styles: ``,
   template: `
@@ -30,7 +31,11 @@ import { RouterLink } from '@angular/router';
           {{ product().description }}
         </p>
 
-        <!-- add rating component -->
+        <app-star-rating class="mb-3" [rating]="product().rating">
+          ({{ product().reviewCount }})
+        </app-star-rating>
+
+        
         <div class="text-sm font-medium mb-4">
           {{ product().inStock ? 'In Stock' : 'Out of Stock' }}
         </div>
