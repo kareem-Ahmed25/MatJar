@@ -10,7 +10,6 @@ import { MatIcon } from '@angular/material/icon';
   styles: ``,
   template: `
       <button
-        class="w-10 h-10 rounded-full !bg-white border-0 shadow-md flex items-center justify-center cursor-pointer transition-all duration-200 hover:scale-110 hover:shadow-lg"
         [class]="isInWishlist() ? '!text-red-500' : '!text-red-400'"
         matIconButton
         (click)="toggleWishlist(product())"
