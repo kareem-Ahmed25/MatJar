@@ -2,9 +2,10 @@ import { Component, computed, inject, input } from '@angular/core';
 import { EcommerceStore } from '../../ecommerce-store';
 import { BackButton } from '../../components/back-button/back-button';
 import { ProductInfo } from './product-info/product-info';
+import { ViewReviews } from '../view-product-details/view-reviews/view-reviews';
 
 @Component({
-  imports: [BackButton, ProductInfo],
+  imports: [BackButton, ProductInfo, ViewReviews],
   selector: 'app-view-product-detail',
   styles: ``,
   template: `
@@ -21,8 +22,8 @@ import { ProductInfo } from './product-info/product-info';
             <app-product-info [product]="product" />
           </div>
         </div>
+          <app-view-reviews [product]="product" />
 
-        
       }
     </div>
   `,
