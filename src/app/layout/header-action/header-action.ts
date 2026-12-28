@@ -44,7 +44,7 @@ import { SignUpDialog } from '../../components/sign-up-dialog/sign-up-dialog';
       </button>
       @if (store.user(); as user) {
         <button matIconButton [matMenuTriggerFor]="userMenu">
-          <img src="user.png" [alt]="user.name" class="w-8 h-8 rounded-full" />
+          <img src="https://randomuser.me/api/portraits/men/7.jpg" [alt]="user.name" class="w-8 h-8 rounded-full" />
         </button>
 
         <mat-menu #userMenu="matMenu" xPosition="before">
