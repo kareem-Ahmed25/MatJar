@@ -8,7 +8,7 @@ import { HeaderAction } from '../header-action/header-action';
   styles: ``,
   template: ` <mat-toolbar class="w-full elevated py-2">
     <div class="max-w-[1200px] mx-auto w-full flex items-center justify-between">
-      <span>Hanno Website</span>
+      <span> MatJar</span>
     
       <app-header-action/>
     </div>

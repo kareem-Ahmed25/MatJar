@@ -1,3 +1,5 @@
+import { Title } from "@angular/platform-browser";
+
 export type UserReview = {
   id: string;
   productId: string;
@@ -8,3 +10,5 @@ export type UserReview = {
   comment: string;
   reviewDate: Date;
 };
+
+export type AddReviewParams = Pick<UserReview,'title' | 'comment' | 'rating' >;
