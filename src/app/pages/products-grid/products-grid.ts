@@ -64,6 +64,7 @@ import { ToggleWishlistButton } from '../../components/toggle-wishlist-button/to
                 class="!absolute z-10 top-3 right-3 w-10 h-10 rounded-full !bg-white border-0 shadow-md flex items-center justify-center cursor-pointer transition-all duration-200 hover:scale-110 hover:shadow-lg "
                 [product]="product"
                 [style.view-transition-name]="'wishlist-button-' + product.id"
+            
               />
             </app-product-card>
           }
@@ -77,7 +78,8 @@ import { ToggleWishlistButton } from '../../components/toggle-wishlist-button/to
 export default class ProductsGrid {
   category = input<string>('all');
 
-  store = inject(EcommerceStore);
+  store = inject(EcommerceStore) ;
+
 
   categories = signal<string[]>(['all', 'fashion', 'electronics', 'home', 'sports', 'books']);
 
