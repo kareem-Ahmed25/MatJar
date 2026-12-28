@@ -21,6 +21,8 @@ import { ProductInfo } from './product-info/product-info';
             <app-product-info [product]="product" />
           </div>
         </div>
+
+        
       }
     </div>
   `,
