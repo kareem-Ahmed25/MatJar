@@ -25,7 +25,7 @@ export type EcommerceState = {
   wishlistItems: Product[];
   cartItems: CartItem[];
   user: User | undefined;
-
+selectedProductId:string |undefined ;
   loading: boolean;
 };
 
@@ -410,9 +410,10 @@ export const EcommerceStore = signalStore(
     cartItems: [],
     user: undefined,
     loading: false,
+    selectedProductId:undefined,
   } as EcommerceState),
   withStorageSync({key:'modern-store',select:({wishlistItems,cartItems,user})=>({wishlistItems,cartItems,user})}),
-  withComputed(({ category, products, wishlistItems, cartItems }) => ({
+  withComputed(({ category,selectedProductId, products, wishlistItems, cartItems }) => ({
     filteredProducts: computed(() => {
       if (category() === 'all') return products();
 
@@ -420,12 +421,16 @@ export const EcommerceStore = signalStore(
     }),
     wishlistCount: computed(() => wishlistItems().length),
     cartCount: computed(() => cartItems().reduce((acc, item) => acc + item.quantity, 0)),
+    selectedProduct:computed(()=>products().find((p)=>p.id === selectedProductId())),
   })),
 
   withMethods(
     (store, router = inject(Router), toaster = inject(Toaster), matDialog = inject(MatDialog)) => ({
       setCategory: signalMethod<string>((category: string) => {
         patchState(store, { category });
+      }),
+      setProductId:signalMethod<string>((productId:string)=>{
+        patchState(store,{selectedProductId:productId});
       }),
       addToWishlist: (product: Product) => {
         const updatedWishlistItems = produce(store.wishlistItems(), (draft) => {

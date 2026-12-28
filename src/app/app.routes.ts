@@ -27,6 +27,10 @@ export const routes: Routes = [
   {
     path: 'order-success',
     loadComponent: () => import('./pages/order-success/order-success'),
+  },
+  {
+    path: 'product/:productId',
+    loadComponent: () => import('./pages/view-product-detail/view-product-detail'),
   }
 
 ];
