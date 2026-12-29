@@ -1067,10 +1067,10 @@ export const EcommerceStore = signalStore(
     selectedProductId: undefined,
     writeReview: false,
   } as EcommerceState),
-  withStorageSync({
-    key: 'modern-store',
-    select: ({ wishlistItems, cartItems, user }) => ({ wishlistItems, cartItems, user }),
-  }),
+ // withStorageSync({
+ //   key: 'modern-store',
+ //   select: ({ wishlistItems, cartItems, user }) => ({ wishlistItems, cartItems, user }),
+ // }),
   withComputed(({ category, selectedProductId, products, wishlistItems, cartItems }) => ({
     filteredProducts: computed(() => {
       if (category() === 'all') return products();
