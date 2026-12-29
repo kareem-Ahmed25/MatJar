@@ -16,8 +16,8 @@ import { SeoManager } from '../../services/seo-manager';
       <app-back-button class="mb-6" navigateTo="/products/all"> Continue Shopping </app-back-button>
       @if (store.wishlistCount() > 0) {
         <div class="flex justify-between items-center mb-6">
-          <h1 class="text-2xl font-bold">My Wishlist</h1>
-          <span class="text-gray-500 text-xl"> {{ store.wishlistCount() }} Items </span>
+          <h1 class="text-3xl font-bold tracking-tight">My Wishlist</h1>
+          <span class="text-gray-500 text-base"> {{ store.wishlistCount() }} Items </span>
         </div>
         <div class="responsive-grid">
           @for (product of store.wishlistItems(); track product.id) {

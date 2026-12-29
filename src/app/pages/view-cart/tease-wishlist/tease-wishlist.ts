@@ -10,7 +10,7 @@ import { RouterLink } from '@angular/router';
   selector: 'app-tease-wishlist',
   styles: ``,
   template: `
-    <div appViewPanel class="flex items-center justify-between">
+    <div appViewPanel class="flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-3">
         <mat-icon class="!text-red-500">favorite_border</mat-icon>
         <div>

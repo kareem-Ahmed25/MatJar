@@ -8,10 +8,10 @@ import { RouterLink } from '@angular/router';
   selector: 'app-empty-wishlist',
   styles: ``,
   template: `
-  <div class="flex flex-col items-center justify-center py-16 text-center">
+  <div class="flex flex-col items-center justify-center py-16 px-4 text-center bg-white rounded-2xl border border-dashed border-gray-300">
   <!-- Heart Icon -->
-  <div class="w-20 h-20 mb-8 rounded-full bg-gray-100 flex items-center justify-center">
-    <mat-icon class="text-gray-400 transform scale-150">favorite_border</mat-icon>
+  <div class="w-20 h-20 mb-8 rounded-full bg-red-50 flex items-center justify-center">
+    <mat-icon class="!text-red-400 transform scale-150">favorite_border</mat-icon>
   </div>
 
   <!-- Message -->

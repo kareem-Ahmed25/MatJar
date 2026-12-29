@@ -8,9 +8,9 @@ import { RouterLink } from '@angular/router';
   selector: 'app-order-success',
   styles: ``,
   template: ` 
-   <div class="flex justify-center items-center h-[calc(100vh-64px)] py-6">
+   <div class="flex justify-center items-center min-h-full p-4">
       <div
-        class="flex flex-col items-center justify-center text-center bg-white rounded-xl shadow p-8 gap-6"
+        class="flex flex-col items-center justify-center text-center max-w-lg bg-white rounded-2xl border border-gray-200 p-10 gap-6"
       >
         <mat-icon class="!text-green-500 !h-[56px] !w-[56px] !text-[56px]">check_circle</mat-icon>
         <h2 class="font-semibold text-green-600 text-2xl font-bold">Order Successful!</h2>

@@ -20,7 +20,7 @@ import { MatInput } from '@angular/material/input';
         <mat-form-field>
           <input matInput type="text" placeholder="Last Name" />
         </mat-form-field>
-        <mat-form-field class="col-span-2">
+        <mat-form-field class="lg:col-span-2">
           <textarea matInput type="text" placeholder="Address"></textarea>
         </mat-form-field>
         <mat-form-field>
@@ -29,7 +29,7 @@ import { MatInput } from '@angular/material/input';
         <mat-form-field>
           <input matInput type="text" placeholder="State" />
         </mat-form-field>
-        <mat-form-field class="col-span-2">
+        <mat-form-field class="lg:col-span-2">
           <input matInput type="text" placeholder="Zip" />
         </mat-form-field>
       </form>

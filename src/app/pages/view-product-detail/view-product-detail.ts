@@ -10,13 +10,13 @@ import { Router } from '@angular/router';
   selector: 'app-view-product-detail',
   styles: ``,
   template: `
-    <div class="mx-auto max-w-[1200px] py-6">
+    <div class="mx-auto max-w-[1200px] py-8 px-4">
       <app-back-button class="mb-6" [navigateTo]="backRoute()">Continue Shopping</app-back-button>
       @if (store.selectedProduct(); as product) {
-        <div class="flex gap-8 mb-8">
+        <div class="flex flex-col lg:flex-row gap-10 mb-10">
           <img
             [src]="product.imageUrl"
-            class="w-[500px] h-[550px] object-cover rounded-lg"
+            class="w-full lg:w-[500px] aspect-square lg:aspect-auto lg:h-[550px] object-cover rounded-2xl border border-gray-200"
             [style.view-transition-name]="'product-image-' + product.id"
           />
           <div class="flex-1">

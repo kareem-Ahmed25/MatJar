@@ -11,8 +11,8 @@ import { EcommerceStore } from '../../ecommerce-store';
   selector: 'app-view-cart',
   styles: ``,
   template: `
-    <div class="mx-auto max-w-[1200px] py-6">
-      <app-back-button class="mb-6 " navigateTo="/products/all">Contiune Shopping</app-back-button>
+    <div class="mx-auto max-w-[1200px] py-8 px-4">
+      <app-back-button class="mb-6 " navigateTo="/products/all">Continue Shopping</app-back-button>
       <h1 class="text-3xl font-extrabold mb-4">Shopping Cart</h1>
 
       <app-tease-wishlist class="mb-6 block" />
@@ -21,7 +21,7 @@ import { EcommerceStore } from '../../ecommerce-store';
         <div class="lg:col-span-2">
           <app-list-cart-items />
         </div>
-        <div >
+        <div class="lg:sticky lg:top-4 self-start">
         <app-summarize-order>
           <ng-container actionButtons>
             <button matButton="filled" class="w-full mt-6 py-3" (click)="store.proceedToCheckout()">

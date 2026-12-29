@@ -183,3 +183,25 @@ mat-sidenav {
   gap: 1rem;
 }
 
+
+// ===== UI improvements =====
+body {
+  background-color: #f9fafb;
+}
+
+mat-toolbar.elevated {
+  background-color: white;
+  border-bottom: 1px solid #e5e7eb;
+  box-shadow: none;
+}
+
+mat-toolbar > div > span {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--mat-sys-primary);
+}
+
+[appViewPanel] {
+  background-color: white;
+}

@@ -11,7 +11,7 @@ import { MatButton } from '@angular/material/button';
   selector: 'app-checkout',
   styles: ``,
   template: `
-    <div class="mx-auto max-w-[1200px] py-6">
+    <div class="mx-auto max-w-[1200px] py-8 px-4">
       <app-back-button class="mb-4" navigateTo="/cart">Back to Cart</app-back-button>
 
       <h1 class="text-3xl font-extrabold mb-4">Checkout</h1>
@@ -21,7 +21,7 @@ import { MatButton } from '@angular/material/button';
           <app-shipping-form />
           <app-payment-form />
         </div>
-        <div class="lg:col-span-2">
+        <div class="lg:col-span-2 lg:sticky lg:top-4 self-start">
           <app-summarize-order>
             <ng-container checkoutItems>
               @for (item of store.cartItems(); track item.product.id) {

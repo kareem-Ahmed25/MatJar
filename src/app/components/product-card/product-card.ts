@@ -12,11 +12,11 @@ import { StarRating } from '../star-rating/star-rating';
   styles: ``,
   template: `
     <div
-      class="relative bg-white cursor-pointer rounded-xl shadow-lg overflow-hidden flex flex-col h-full transition-all duration-200 ease-out hover:-translate-y-1 hover:shadow-xl"
+      class="relative bg-white cursor-pointer rounded-2xl border border-gray-200 overflow-hidden flex flex-col h-full transition-all duration-200 ease-out hover:-translate-y-1 hover:shadow-xl"
     >
       <img
         [src]="product().imageUrl"
-        class="w-full h-[300px] object-cover rounded-t-xl"
+        class="w-full aspect-square object-cover"
         [routerLink]="['/product', product().id]"
         [style.view-transition-name]="'product-image-' + product().id"
       />
@@ -27,7 +27,7 @@ import { StarRating } from '../star-rating/star-rating';
         <h3 class="text-lg font-semibold text-gray-900 mb-2 leading-tight">
           {{ product().name }}
         </h3>
-        <p class="text-sm text-gray-600 mb-4 flex-1 leading-relaxed ">
+        <p class="text-sm text-gray-600 mb-4 flex-1 leading-relaxed line-clamp-2">
           {{ product().description }}
         </p>
 
@@ -36,11 +36,11 @@ import { StarRating } from '../star-rating/star-rating';
         </app-star-rating>
 
         
-        <div class="text-sm font-medium mb-4">
+        <div class="text-sm font-medium mb-4" [class]="product().inStock ? 'text-green-700' : 'text-red-600'">
           {{ product().inStock ? 'In Stock' : 'Out of Stock' }}
         </div>
 
-        <div class="flex items-center justify-between mt-auto">
+        <div class="flex items-center justify-between gap-3 mt-auto pt-4 border-t border-gray-100">
           <span class="text-2xl font-bold text-gray-900 "> \${{ product().price }} </span>
           <button
             matButton="filled"
