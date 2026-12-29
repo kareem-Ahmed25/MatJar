@@ -3,7 +3,7 @@ import { Product } from '../../models/product';
 import { ProductCard } from '../../components/product-card/product-card';
 import { MatSidenavContainer, MatSidenavContent, MatSidenav } from '@angular/material/sidenav';
 import { from } from 'rxjs';
-import { MatNavList, MatListItem, MatListItemTitle } from '@angular/material/list';
+import { MatNavList, MatListItem, MatListItemTitle, MatListItemIcon } from '@angular/material/list';
 import { RouterLink } from '@angular/router';
 import { TitleCasePipe } from '@angular/common';
 import { EcommerceState, EcommerceStore } from '../../ecommerce-store';
@@ -14,11 +14,13 @@ import { ToggleWishlistButton } from '../../components/toggle-wishlist-button/to
   imports: [
     MatNavList,
     ProductCard,
+    MatIcon,
     MatSidenavContainer,
     MatSidenavContent,
     MatSidenav,
     MatListItem,
     MatListItemTitle,
+    MatListItemIcon,
     RouterLink,
     TitleCasePipe,
     ToggleWishlistButton,
@@ -27,10 +29,11 @@ import { ToggleWishlistButton } from '../../components/toggle-wishlist-button/to
   selector: 'app-products-grid',
   styles: ``,
   template: `
-    <mat-sidenav-container>
+    <mat-sidenav-container class="mj-catalog">
       <mat-sidenav mode="side" opened="true">
-        <div class="p-6">
-          <h2 class="text-lg text-gray-900">Categories</h2>
+        <div class="p-6 mj-sidebar">
+          <div class="mj-sidebar-brand"><span class="mj-brand-icon"><mat-icon class="material-symbols-outlined">storefront</mat-icon></span><div><strong>Discover</strong><small>Find your next favorite</small></div></div>
+          <h2 class="text-lg text-gray-900 mj-section-label">Categories</h2>
 
           <mat-nav-list>
             @for (cat of categories(); track cat) {
@@ -39,6 +42,7 @@ import { ToggleWishlistButton } from '../../components/toggle-wishlist-button/to
                 class="my-2"
                 [routerLink]="['/products', cat]"
               >
+                <mat-icon matListItemIcon class="material-symbols-outlined mj-category-icon">{{ cat === 'all' ? 'grid_view' : 'local_mall' }}</mat-icon>
                 <span
                   matListItemTitle
                   class="font-medium"
@@ -52,13 +56,15 @@ import { ToggleWishlistButton } from '../../components/toggle-wishlist-button/to
         </div>
       </mat-sidenav>
 
-      <mat-sidenav-content class="bg-gray-50 p-4 md:p-8 h-full">
+      <mat-sidenav-content class="bg-gray-50 p-4 md:p-8 h-full mj-catalog-content">
+        <div class="mj-catalog-heading"><div><span class="mj-eyebrow">EXPLORE THE COLLECTION</span>
         <h1 class="text-3xl font-bold tracking-tight text-gray-900 mb-1">
           {{ category() | titlecase }}
         </h1>
         <p class="text-base text-gray-600 mb-6">
           {{ store.filteredProducts().length }} products found
         </p>
+        </div><span class="mj-heading-icon"><mat-icon class="material-symbols-outlined">shopping_bag</mat-icon></span></div>
         <div class="responsive-grid">
           @for (product of store.filteredProducts(); track product.id) {
             <app-product-card [product]="product">

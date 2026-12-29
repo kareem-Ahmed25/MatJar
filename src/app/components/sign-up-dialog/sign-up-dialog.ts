@@ -31,7 +31,7 @@ import { MatDialogModule } from '@angular/material/dialog';
   selector: 'app-sign-up-dialog',
   styles: ``,
   template: `
-    <div class="p-8 min-w-[400px] flex flex-col">
+    <div class="mj-auth p-8 min-w-[400px] flex flex-col">
       <div class="flex justify-between">
         <div>
           <h2 class="text-xl font-medium mb-1">Sign Up</h2>

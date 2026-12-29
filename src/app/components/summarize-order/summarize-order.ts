@@ -7,7 +7,7 @@ import { EcommerceStore } from '../../ecommerce-store';
   selector: 'app-summarize-order',
   styles: ``,
   template: `
-    <div appViewPanel class="tabular-nums">
+    <div appViewPanel class="mj-summary tabular-nums">
       <h2 class="text-2xl font-bold mb-4">Order Summary</h2>
 
       <div class="space-y-2 pb-4">

@@ -11,10 +11,10 @@ import { MatButton } from '@angular/material/button';
   selector: 'app-checkout',
   styles: ``,
   template: `
-    <div class="mx-auto max-w-[1200px] py-8 px-4">
+    <div class="mj-page mx-auto max-w-[1200px] py-8 px-4">
       <app-back-button class="mb-4" navigateTo="/cart">Back to Cart</app-back-button>
 
-      <h1 class="text-3xl font-extrabold mb-4">Checkout</h1>
+      <h1 class="mj-page-title text-3xl font-extrabold mb-4">Checkout</h1>
 
       <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
         <div class="lg:col-span-3 flex flex-col gap-6">

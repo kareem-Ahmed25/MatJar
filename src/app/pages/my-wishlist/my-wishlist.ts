@@ -12,11 +12,11 @@ import { SeoManager } from '../../services/seo-manager';
   selector: 'app-my-wishlist',
   styles: ``,
   template: `
-    <div class="mx-auto max-w-[1200px] py-6 px-4">
+    <div class="mj-page mx-auto max-w-[1200px] py-6 px-4">
       <app-back-button class="mb-6" navigateTo="/products/all"> Continue Shopping </app-back-button>
       @if (store.wishlistCount() > 0) {
         <div class="flex justify-between items-center mb-6">
-          <h1 class="text-3xl font-bold tracking-tight">My Wishlist</h1>
+          <h1 class="mj-page-title text-3xl font-bold tracking-tight">My Wishlist</h1>
           <span class="text-gray-500 text-base"> {{ store.wishlistCount() }} Items </span>
         </div>
         <div class="responsive-grid">

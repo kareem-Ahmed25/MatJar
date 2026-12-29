@@ -10,7 +10,7 @@ import { Router } from '@angular/router';
   selector: 'app-view-product-detail',
   styles: ``,
   template: `
-    <div class="mx-auto max-w-[1200px] py-8 px-4">
+    <div class="mj-page mx-auto max-w-[1200px] py-8 px-4">
       <app-back-button class="mb-6" [navigateTo]="backRoute()">Continue Shopping</app-back-button>
       @if (store.selectedProduct(); as product) {
         <div class="flex flex-col lg:flex-row gap-10 mb-10">

@@ -25,7 +25,7 @@ import { SignUpDialog } from '../sign-up-dialog/sign-up-dialog';
   selector: 'app-sign-in-dialog',
   styles: ``,
   template: `
-    <div class="p-8 max-w-[400px] flex flex-col">
+    <div class="mj-auth p-8 max-w-[400px] flex flex-col">
       <div class="flex justify-between">
         <div>
           <h2 class="text-xl font-medium mb-1">Sign In</h2>

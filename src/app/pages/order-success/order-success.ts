@@ -8,7 +8,7 @@ import { RouterLink } from '@angular/router';
   selector: 'app-order-success',
   styles: ``,
   template: ` 
-   <div class="flex justify-center items-center min-h-full p-4">
+   <div class="mj-page mj-success flex justify-center items-center min-h-full p-4">
       <div
         class="flex flex-col items-center justify-center text-center max-w-lg bg-white rounded-2xl border border-gray-200 p-10 gap-6"
       >
