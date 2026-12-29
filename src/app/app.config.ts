@@ -8,7 +8,6 @@ export const appConfig: ApplicationConfig = {
   providers: [
     { provide: MAT_FORM_FIELD_DEFAULT_OPTIONS, useValue: { appearance: 'outline' } },
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes),
     provideRouter(routes, withComponentInputBinding(), withViewTransitions()),
     provideHotToastConfig({ style: { marginTop: '70px' }, stacking: 'depth', duration: 1000 }),
     {

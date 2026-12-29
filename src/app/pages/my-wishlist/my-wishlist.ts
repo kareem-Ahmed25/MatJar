@@ -5,6 +5,7 @@ import { ProductCard } from '../../components/product-card/product-card';
 import { MatIcon } from '@angular/material/icon';
 import { MatButton, MatIconButton } from '@angular/material/button';
 import { EmptyWishlist } from './empty-wishlist/empty-wishlist';
+import { SeoManager } from '../../services/seo-manager';
 
 @Component({
   imports: [BackButton, ProductCard, MatIcon, MatIconButton, MatButton, EmptyWishlist],
@@ -40,12 +41,19 @@ import { EmptyWishlist } from './empty-wishlist/empty-wishlist';
           </div>
         </div>
       } @else {
-         <app-empty-wishlist />
-
+        <app-empty-wishlist />
       }
     </div>
   `,
 })
 export default class MyWishlist {
   store = inject(EcommerceStore);
+  seoManager = inject(SeoManager);
+
+  constructor() {
+    this.seoManager.updateSeoTags({
+      title: 'My Wishlist',
+      description: 'View your Wishlist items',
+    });
+  }
 }

@@ -1068,10 +1068,10 @@ export const EcommerceStore = signalStore(
     selectedProductId: undefined,
     writeReview: false,
   } as EcommerceState),
- // withStorageSync({
- //   key: 'modern-store',
- //   select: ({ wishlistItems, cartItems, user }) => ({ wishlistItems, cartItems, user }),
- // }),
+  // withStorageSync({
+  //   key: 'modern-store',
+  //   select: ({ wishlistItems, cartItems, user }) => ({ wishlistItems, cartItems, user }),
+  // }),
   withComputed(({ category, selectedProductId, products, wishlistItems, cartItems }) => ({
     filteredProducts: computed(() => {
       if (category() === 'all') return products();
@@ -1084,21 +1084,40 @@ export const EcommerceStore = signalStore(
   })),
 
   withMethods(
-    (store, router = inject(Router), toaster = inject(Toaster), matDialog = inject(MatDialog),seoManager=inject(SeoManager)) => ({
+    (
+      store,
+      router = inject(Router),
+      toaster = inject(Toaster),
+      matDialog = inject(MatDialog),
+      seoManager = inject(SeoManager),
+    ) => ({
       setCategory: signalMethod<string>((category: string) => {
         patchState(store, { category });
+      }),
+      setProductSeoTags: signalMethod<Product | undefined>((product) => {
+        if (!product) return;
+        seoManager.updateSeoTags({
+          title: product.name,
+          description: product.description,
+          image: product.imageUrl,
+          type: 'product',
+        });
       }),
       setProductId: signalMethod<string>((productId: string) => {
         patchState(store, { selectedProductId: productId });
       }),
       setProductsListSeoTags: signalMethod<string | undefined>((category) => {
-    const categoryName = category ? category.charAt(0).toUpperCase() + category.slice(1) : 'All Products';
-    const description = category ? `Browse our collection of ${category} products` : 'Browse our collection of products';
-    seoManager.updateSeoTags({
-        title: categoryName,
-        description,
-    });
-}),
+        const categoryName = category
+          ? category.charAt(0).toUpperCase() + category.slice(1)
+          : 'All Products';
+        const description = category
+          ? `Browse our collection of ${category} products`
+          : 'Browse our collection of products';
+        seoManager.updateSeoTags({
+          title: categoryName,
+          description,
+        });
+      }),
 
       addToWishlist: (product: Product) => {
         const updatedWishlistItems = produce(store.wishlistItems(), (draft) => {
@@ -1286,10 +1305,9 @@ export const EcommerceStore = signalStore(
             ) / 10;
           draft[index].reviewCount = draft[index].reviews.length;
         });
-        await new Promise ((resolve)=>setTimeout(resolve,1000));
-        patchState(store,{loading:false,products:updatedProducts,writeReview:false});
+        await new Promise((resolve) => setTimeout(resolve, 1000));
+        patchState(store, { loading: false, products: updatedProducts, writeReview: false });
       },
-
     }),
   ),
 );

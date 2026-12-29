@@ -1,15 +1,15 @@
-import { inject, Service } from '@angular/core';
+import { DOCUMENT, inject, REQUEST, Service } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { SeoData } from '../models/seo-data';
-import { Router } from 'express';
+import { Router } from '@angular/router';
 
 @Service()
 export class SeoManager {
   title = inject(Title);
   meta = inject(Meta);
   router = inject(Router);
-  document = inject(Document);
-  request = inject(Request, { optional: true });
+  document = inject(DOCUMENT);
+  request = inject(REQUEST, { optional: true });
 
   private readonly siteName = 'MatJar';
   private readonly defaultImage = 'MatJar.png';
@@ -55,6 +55,6 @@ export class SeoManager {
     this.meta.updateTag({ property: 'og:image:height', content: '630' });
     this.meta.updateTag({ property: 'og:locale', content: 'en_US' });
 
-    
+
   }
 }

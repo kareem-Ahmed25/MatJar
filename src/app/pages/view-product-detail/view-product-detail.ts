@@ -3,6 +3,7 @@ import { EcommerceStore } from '../../ecommerce-store';
 import { BackButton } from '../../components/back-button/back-button';
 import { ProductInfo } from './product-info/product-info';
 import { ViewReviews } from '../view-product-details/view-reviews/view-reviews';
+import { Router } from '@angular/router';
 
 @Component({
   imports: [BackButton, ProductInfo, ViewReviews],
@@ -31,8 +32,10 @@ import { ViewReviews } from '../view-product-details/view-reviews/view-reviews';
 export default class ViewProductDetail {
   productId = input.required<string>();
   store = inject(EcommerceStore);
+  router=inject(Router);
   constructor() {
     this.store.setProductId(this.productId);
+    this.store.setProductSeoTags(this.store.selectedProduct);
   }
   backRoute = computed(() => `/products/${this.store.category()}`);
 }
