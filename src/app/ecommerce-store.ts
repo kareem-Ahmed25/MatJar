@@ -19,6 +19,7 @@ import { Router } from '@angular/router';
 import { Order } from './models/Order';
 import { withStorageSync } from '@ngrx-toolkit/core';
 import { AddReviewParams, UserReview } from './models/user-review';
+import { SeoManager } from './services/seo-manager';
 
 export type EcommerceState = {
   products: Product[];
@@ -1083,13 +1084,22 @@ export const EcommerceStore = signalStore(
   })),
 
   withMethods(
-    (store, router = inject(Router), toaster = inject(Toaster), matDialog = inject(MatDialog)) => ({
+    (store, router = inject(Router), toaster = inject(Toaster), matDialog = inject(MatDialog),seoManager=inject(SeoManager)) => ({
       setCategory: signalMethod<string>((category: string) => {
         patchState(store, { category });
       }),
       setProductId: signalMethod<string>((productId: string) => {
         patchState(store, { selectedProductId: productId });
       }),
+      setProductsListSeoTags: signalMethod<string | undefined>((category) => {
+    const categoryName = category ? category.charAt(0).toUpperCase() + category.slice(1) : 'All Products';
+    const description = category ? `Browse our collection of ${category} products` : 'Browse our collection of products';
+    seoManager.updateSeoTags({
+        title: categoryName,
+        description,
+    });
+}),
+
       addToWishlist: (product: Product) => {
         const updatedWishlistItems = produce(store.wishlistItems(), (draft) => {
           if (!draft.find((p) => p.id === product.id)) {

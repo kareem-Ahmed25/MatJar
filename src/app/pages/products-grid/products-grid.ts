@@ -8,6 +8,7 @@ import { RouterLink } from '@angular/router';
 import { TitleCasePipe } from '@angular/common';
 import { EcommerceState, EcommerceStore } from '../../ecommerce-store';
 import { MatIcon } from '@angular/material/icon';
+import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { ToggleWishlistButton } from '../../components/toggle-wishlist-button/toggle-wishlist-button';
 @Component({
   imports: [
@@ -21,6 +22,7 @@ import { ToggleWishlistButton } from '../../components/toggle-wishlist-button/to
     RouterLink,
     TitleCasePipe,
     ToggleWishlistButton,
+    
   ],
   selector: 'app-products-grid',
   styles: ``,
@@ -77,13 +79,22 @@ import { ToggleWishlistButton } from '../../components/toggle-wishlist-button/to
 })
 export default class ProductsGrid {
   category = input<string>('all');
+  categoryName = input<string | undefined>('all');
+search = input<string | undefined>('');
+store = inject(EcommerceStore);
 
-  store = inject(EcommerceStore) ;
+productsQueryParams = computed(() => ({
+    category: this.categoryName() ?? 'all',
+    searchTerm: this.search() ?? '',
+}));
+
 
 
   categories = signal<string[]>(['all', 'electronics', 'fashion', 'home', 'sports', 'books']);
 
   constructor() {
+
     this.store.setCategory(this.category);
+    this.store.setProductsListSeoTags(this.categoryName);
   }
 }
