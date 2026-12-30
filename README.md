@@ -2,7 +2,7 @@
 
 A modern, responsive e-commerce frontend built with Angular 22, with server-side rendering and deployment on Vercel.
 
-**Live demo:** [add your Vercel link]
+**Live demo:** https://matjar-ten.vercel.app/products/all
 
 ## ✨ Features
 
